@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cetak Poster QR Code UGD - PKM Sampanahan</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Optimasi cetak printer */
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .no-print {
+                display: none;
+            }
+            .print-card {
+                border: none !important;
+                box-shadow: none !important;
+                padding: 0 !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-100 min-h-screen flex flex-col items-center justify-center p-4 md:p-8">
+
+    <!-- Tombol Cetak -->
+    <div class="no-print mb-6">
+        <button onclick="window.print()" class="bg-rose-600 hover:bg-rose-700 text-white font-bold py-3 px-6 rounded-xl shadow-md transition-all transform active:scale-95 flex items-center gap-2">
+            🖨️ Cetak Poster Sekarang
+        </button>
+    </div>
+
+    <!-- Container Utama Poster -->
+    <div class="print-card bg-white w-full max-w-2xl border-4 border-rose-600 rounded-3xl p-8 md:p-12 shadow-2xl relative overflow-hidden">
+        
+        <!-- KOP POSTER -->
+        <div class="flex items-center justify-between border-b-4 border-slate-200 pb-6 mb-8">
+            <div class="flex items-center gap-4">
+                <div class="w-16 h-16 bg-emerald-600 rounded-full flex flex-col items-center justify-center font-bold text-white text-xs text-center p-1 shadow-sm">
+                    <span>PKM</span>
+                    <span class="text-[9px]">SAMPANAHAN</span>
+                </div>
+            </div>
+            <div class="text-center flex-1 px-4">
+                <h1 class="text-rose-600 font-extrabold text-2xl md:text-3xl tracking-wide uppercase">Panggilan Darurat UGD</h1>
+                <p class="text-slate-700 font-bold text-lg md:text-xl tracking-normal mt-1">UPTD PUSKESMAS SAMPANAHAN</p>
+            </div>
+            <div class="flex items-center gap-4">
+                <div class="w-16 h-16 bg-blue-600 rounded-full flex flex-col items-center justify-center font-bold text-white text-xs text-center p-1 shadow-sm">
+                    <span>HUSA DA</span>
+                    <span class="text-[9px]">BAKTI</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Instruksi Judul -->
+        <div class="text-center mb-8">
+            <h2 class="text-slate-800 font-extrabold text-xl md:text-2xl mb-2">⚠️ CARA CEPAT PANGGIL PETUGAS MEDIS ⚠️</h2>
+            <p class="text-slate-600 font-medium text-sm md:text-base">Jika petugas tidak ada di tempat, silakan ikuti langkah berikut:</p>
+        </div>
+
+        <!-- Alur dan QR Code -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center bg-slate-50 p-6 rounded-2xl border border-slate-200 mb-8">
+            
+            <!-- Kotak QR Code -->
+            <div class="md:col-span-5 flex flex-col items-center justify-center">
+                <div class="bg-white p-4 rounded-xl border-2 border-dashed border-rose-500 shadow-sm w-48 h-48 flex flex-col items-center justify-center text-center relative">
+                    
+                    <!-- AREA SCAN QR CODE UTAMA -->
+                    <img src="qrcode.png" alt="Scan QR" class="w-full h-full object-contain fallback-image" onerror="this.style.display='none'; document.getElementById('qr-placeholder').style.display='flex';">
+                    
+                    <!-- Tampilan visual otomatis jika gambar qrcode.png belum dimasukkan -->
+                    <div id="qr-placeholder" class="hidden absolute inset-0 flex flex-col items-center justify-center p-4 bg-slate-100 rounded-lg m-2">
+                        <span class="text-4xl mb-1">📱</span>
+                        <span class="text-[11px] text-slate-500 font-bold uppercase tracking-wider">TEMPELKAN</span>
+                        <span class="text-[11px] text-rose-600 font-extrabold uppercase tracking-wider">QR CODE</span>
+                        <span class="text-[9px] text-slate-400 mt-1">DI SINI</span>
+                    </div>
+
+                </div>
+                <p class="text-xs text-slate-500 font-semibold mt-3 bg-white px-3 py-1 rounded-full border border-slate-200 shadow-sm">Pindai dengan Kamera HP Anda</p>
+            </div>
+
+            <!-- Langkah-langkah -->
+            <div class="md:col-span-7 space-y-4 text-left">
+                <div class="flex items-start gap-3">
+                    <div class="bg-rose-600 text-white font-black rounded-lg w-7 h-7 flex items-center justify-center shrink-0 mt-0.5">1</div>
+                    <p class="text-slate-700 font-bold text-base"><span class="text-slate-900">Buka Kamera HP Anda</span> dan arahkan ke kotak QR Code.</p>
+                </div>
+                <div class="flex items-start gap-3">
+                    <div class="bg-rose-600 text-white font-black rounded-lg w-7 h-7 flex items-center justify-center shrink-0 mt-0.5">2</div>
+                    <p class="text-slate-700 font-bold text-base"><span class="text-slate-900">Klik tautan/link</span> yang muncul otomatis di layar HP.</p>
+                </div>
+                <div class="flex items-start gap-3">
+                    <div class="bg-rose-600 text-white font-black rounded-lg w-7 h-7 flex items-center justify-center shrink-0 mt-0.5">3</div>
+                    <div class="text-slate-700 font-bold text-base">
+                        <span class="text-slate-900">Pilih Kategori Layanan</span> pada aplikasi:
+                        <div class="flex flex-col gap-1.5 mt-2">
+                            <span class="inline-flex items-center gap-1.5 text-sm bg-blue-100 text-blue-700 py-1 px-3 rounded-md font-bold border border-blue-200 w-fit">🟦 UGD UMUM</span>
+                            <span class="inline-flex items-center gap-1.5 text-sm bg-pink-100 text-pink-700 py-1 px-3 rounded-md font-bold border border-pink-200 w-fit">🟪 PERSALINAN / IBU HAMIL</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Banner Info Otomatis -->
+        <div class="bg-emerald-50 border-l-4 border-emerald-500 p-4 rounded-r-xl text-left mb-8">
+            <p class="text-emerald-900 font-bold text-sm md:text-base leading-relaxed">
+                📢 NOTIFIKASI OTOMATIS: Setelah menekan tombol pilihan di HP, sistem langsung mengirim pesan darurat via WhatsApp ke handphone Perawat atau Bidan Jaga secara real-time. Mohon menunggu di area UGD.
+            </p>
+        </div>
+
+        <!-- Jalur Cadangan Konvensional -->
+        <p class="text-slate-500 font-medium text-xs md:text-sm border-t border-slate-200 pt-4">
+            Jika dalam 2-3 menit petugas belum merapat, keluarga pasien dapat memanggil petugas secara langsung ke <span class="font-bold text-slate-700">Ruang Rawat Inap / Ruang Kebidanan</span>.
+        </p>
+
+        <!-- Versi Cetakan -->
+        <div class="absolute bottom-2 right-4 text-[10px] text-slate-400 font-mono tracking-wider">
+            Layanan Digital UGD Sampanahan - v1.1.0
+        </div>
+    </div>
+
+</body>
+</html>
